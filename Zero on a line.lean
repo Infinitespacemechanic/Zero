@@ -27,21 +27,22 @@ structure ForcedMeeting where
   planted : ℝ
   forces : planted = n ∨ planted = -n
 
-def factorForces (n : ℕ) (hn : n ≠ 0) : ForcedMeeting :=
+def factorForces (n : ℕ) (_hn : n ≠ 0) : ForcedMeeting :=
   ⟨n, n, Or.inl rfl⟩
 
 -- Meeting point: all factors agree to meet at 0 at some point?
 -- sin(πx) is the function that travels between meetings
 
-theorem all_addresses_meet_at_zero (k : ℤ) : sin (π * k) = 0 :=
-  sin_int_mul_pi k |>.trans (by rw [mul_comm])
+theorem all_addresses_meet_at_zero (k : ℤ) : sin (π * k) = 0 := by
+  rw [mul_comm]
+  exact sin_int_mul_pi k
 
 -- Chickens remain zero at every stop, prime or not
-def chickensAt (x : ℝ) : ℕ := 0
+def chickensAt (_x : ℝ) : ℕ := 0
 
-theorem chickens_zero_at_every_address (x : ℝ) : chickensAt x = 0 := rfl
+theorem chickens_zero_at_every_address (_x : ℝ) : chickensAt _x = 0 := rfl
 
-theorem chickens_zero_at_prime_addresses (p : ℕ) : chickensAt p = 0 := rfl
+theorem chickens_zero_at_prime_addresses (_p : ℕ) : chickensAt _p = 0 := rfl
 
 -- The line itself is just ℝ, zeros are ℤ sitting inside it
 theorem addresses_embed_in_line : (Set.range ((↑) : ℤ → ℝ)) ⊆ (Set.univ : Set ℝ) :=
